@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Web Solutions | Elite Digital Craftsmanship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@100;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ivory-white: #ffffff;
+            --pearl-bg: #fdfcfb;
+            --soft-beige: #f5f0e6;
+            --gold-metallic: linear-gradient(135deg, #a67c00, #bf953f, #fcf6ba, #b38728, #aa771c);
+            --gold-solid: #b38728;
+            --gold-glow: rgba(179, 135, 40, 0.15);
+            --text-main: #2a2a2a;
+            --text-light: #7a7a7a;
+            --glass: rgba(255, 255, 255, 0.7);
+            --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--pearl-bg);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .luxury-font {
+            font-family: 'Cormorant Garamond', serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        #cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--gold-solid);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        #cursor-blur {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold-solid);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* --- LOADER --- */
+        #loader {
+            position: fixed;
+            height: 100vh;
+            width: 100%;
+            background: var(--ivory-white);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s cubic-bezier(0.8, 0, 0.2, 1);
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-size: 4rem;
+            background: var(--gold-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 20px 8%;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(179, 135, 40, 0.1);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: var(--gold-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-solid);
+            letter-spacing: 4px;
+        }
+
+        .nav-btn {
+            padding: 14px 30px;
+            border: 1px solid var(--gold-solid);
+            color: var(--gold-solid);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .nav-btn:hover {
+            background: var(--gold-solid);
+            color: white;
+            box-shadow: 0 10px 30px var(--gold-glow);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            background: radial-gradient(circle at 70% 30%, var(--soft-beige) 0%, var(--pearl-bg) 60%);
+        }
+
+        .hero-content { flex: 1.2; z-index: 2; }
+
+        .hero-content h1 {
+            font-size: 5.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin-bottom: 50px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* --- CARDS & SECTIONS --- */
+        .section-padding { padding: 120px 8%; }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .glass-card {
+            background: white;
+            padding: 60px 40px;
+            border: 1px solid rgba(179, 135, 40, 0.1);
+            transition: var(--transition);
+            box-shadow: 0 10px 50px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold-solid);
+            box-shadow: 0 30px 60px rgba(179, 135, 40, 0.1);
+        }
+
+        .stat-val {
+            font-size: 3.5rem;
+            color: var(--gold-solid);
+            font-family: 'Cormorant Garamond';
+            margin-bottom: 10px;
+        }
+
+        /* --- PRICING --- */
+        .pricing-card {
+            background: white;
+            padding: 60px 40px;
+            border: 1px solid #eee;
+            position: relative;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .featured-plan {
+            background: var(--soft-beige);
+            border: 1px solid var(--gold-solid);
+            transform: scale(1.05);
+        }
+
+        .price-tag {
+            font-size: 3rem;
+            margin: 30px 0;
+            font-family: 'Cormorant Garamond';
+            color: var(--gold-solid);
+        }
+
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #bg-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        footer {
+            background: var(--soft-beige);
+            padding: 100px 8% 50px;
+            text-align: center;
+            border-top: 1px solid rgba(179, 135, 40, 0.1);
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .service-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-blur"></div>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo luxury-font">AS</div>
+            <div style="letter-spacing: 5px; font-size: 0.6rem; color: var(--gold-solid);">ESTABLISHED 2026</div>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <a href="#" class="logo luxury-font">AS WEB SOLUTIONS</a>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#pricing">The Investment</a>
+        </div>
+        <a href="#" class="nav-btn">Inquire Now</a>
+    </nav>
+
+    <section class="hero">
+        <canvas id="bg-canvas"></canvas>
+        <div class="hero-content reveal">
+            <span style="letter-spacing: 3px; color: var(--gold-solid); font-size: 0.8rem;">THE GOLD STANDARD</span>
+            <h1 class="luxury-font">Defining Digital <br> <i>Prestige</i></h1>
+            <p>We orchestrate high-end digital ecosystems for visionaries who demand nothing less than perfection.</p>
+            <a href="#services" class="nav-btn" style="background: var(--gold-solid); color: white; padding: 18px 45px;">Explore Collection</a>
+        </div>
+    </section>
+
+    <section class="section-padding" style="display: flex; gap: 40px; justify-content: space-around; background: white;">
+        <div class="reveal" style="text-align: center;">
+            <div class="stat-val">150+</div>
+            <div style="font-size: 0.7rem; letter-spacing: 2px;">GLOBAL BRANDS</div>
+        </div>
+        <div class="reveal" style="text-align: center;">
+            <div class="stat-val">99%</div>
+            <div style="font-size: 0.7rem; letter-spacing: 2px;">RETENTION RATE</div>
+        </div>
+        <div class="reveal" style="text-align: center;">
+            <div class="stat-val">VIP</div>
+            <div style="font-size: 0.7rem; letter-spacing: 2px;">CONCIERGE CARE</div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <h2 class="luxury-font reveal" style="text-align: center; margin-bottom: 80px; font-size: 3rem;">Our Masterpieces</h2>
+        <div class="service-grid">
+            <div class="glass-card reveal">
+                <h3 class="luxury-font">Bespoke Corporate</h3>
+                <p style="color: var(--text-light); margin-top: 20px; font-size: 0.9rem;">Clean, authoritative, and powerful architecture for industry leaders.</p>
+            </div>
+            <div class="glass-card reveal">
+                <h3 class="luxury-font">Luxe Commerce</h3>
+                <p style="color: var(--text-light); margin-top: 20px; font-size: 0.9rem;">Sensory digital shopping experiences for high-ticket products.</p>
+            </div>
+            <div class="glass-card reveal">
+                <h3 class="luxury-font">Elite Branding</h3>
+                <p style="color: var(--text-light); margin-top: 20px; font-size: 0.9rem;">Visual storytelling that elevates your brand to a legacy status.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section-padding" style="background: #fffcf7;">
+        <h2 class="luxury-font reveal" style="text-align: center; margin-bottom: 80px;">The Investment</h2>
+        <div class="service-grid">
+            <div class="pricing-card reveal">
+                <div class="luxury-font">Aspirant</div>
+                <div class="price-tag">₹4,999</div>
+                <p style="font-size: 0.8rem; color: #999;">The Foundation of Luxury</p>
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+                <a href="#" class="nav-btn" style="display: block;">Begin Journey</a>
+            </div>
+            <div class="pricing-card featured-plan reveal">
+                <div class="luxury-font">Patron</div>
+                <div class="price-tag">₹14,999</div>
+                <p style="font-size: 0.8rem; color: var(--gold-solid);">Most Distinguished</p>
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--gold-solid);">
+                <a href="#" class="nav-btn" style="display: block; background: var(--gold-solid); color: white;">Acquire Excellence</a>
+            </div>
+            <div class="pricing-card reveal">
+                <div class="luxury-font">Sovereign</div>
+                <div class="price-tag">Custom</div>
+                <p style="font-size: 0.8rem; color: #999;">Total Market Domination</p>
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+                <a href="#" class="nav-btn" style="display: block;">Contact VIP</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="luxury-font" style="font-size: 2rem; background: var(--gold-metallic); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AS WEB SOLUTIONS</div>
+        <div style="margin: 30px 0;">
+            <a href="#" style="margin: 0 20px; text-decoration: none; color: var(--text-light); font-size: 0.7rem; letter-spacing: 2px;">INSTAGRAM</a>
+            <a href="#" style="margin: 0 20px; text-decoration: none; color: var(--text-light); font-size: 0.7rem; letter-spacing: 2px;">LINKEDIN</a>
+            <a href="#" style="margin: 0 20px; text-decoration: none; color: var(--text-light); font-size: 0.7rem; letter-spacing: 2px;">PRIVACY</a>
+        </div>
+        <p style="font-size: 0.6rem; color: #aaa; letter-spacing: 3px;">&copy; 2026 AS WEB SOLUTIONS. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // Custom Smooth Cursor
+        const cursor = document.getElementById('cursor');
+        const blur = document.getElementById('cursor-blur');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                blur.style.left = (e.clientX - 16) + 'px';
+                blur.style.top = (e.clientY - 16) + 'px';
+            }, 50);
+        });
+
+        // Elegant Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.transform = 'translateY(-100%)';
+            }, 1800);
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Background Motion
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let dots = [];
+        for(let i=0; i<60; i++) {
+            dots.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2,
+                v: Math.random() * 0.3
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            ctx.fillStyle = '#b38728';
+            dots.forEach(d => {
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+                ctx.fill();
+                d.y -= d.v;
+                if(d.y < 0) d.y = canvas.height;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        // Navbar Scroll effect
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 100) document.getElementById('navbar').classList.add('scrolled');
+            else document.getElementById('navbar').classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>
